@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristian Jose Rios Alvarez | Frontend Developer</title>
+  <meta name="description" content="Portafolio de Cristian Jose Rios Alvarez, Frontend Developer con experiencia en React, TypeScript, Shopify y desarrollo de interfaces web modernas." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --panel-2: #17171c;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --soft: #71717a;
+      --accent: #fafafa;
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius: 24px;
+      --radius-sm: 14px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #131318 0%, var(--bg) 35%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(23,23,28,.82);
+      color: var(--muted); font-size: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 20px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--accent); color: #0a0a0a; font-weight: 600; cursor: pointer;
+      transition: transform .18s ease, opacity .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.secondary { background: transparent; color: var(--text); }
+    .hero { padding: 80px 0 48px; border-bottom: 1px solid #18181b; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: start;
+    }
+    .eyebrow {
+      font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--soft);
+      margin: 0 0 16px;
+    }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.04em; margin: 0 0 18px; }
+    .title { font-size: clamp(18px, 2.8vw, 24px); color: #d4d4d8; margin: 0 0 14px; }
+    .lead { max-width: 720px; font-size: 19px; color: var(--muted); margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .panel {
+      border: 1px solid var(--border); background: linear-gradient(180deg, rgba(17,17,20,.96), rgba(11,11,14,.96));
+      border-radius: 28px; padding: 26px; box-shadow: var(--shadow);
+    }
+    .stack-card {
+      border: 1px solid var(--border); background: rgba(14,14,18,.9); border-radius: 20px; padding: 18px; margin-bottom: 16px;
+    }
+    .stack-card:last-child { margin-bottom: 0; }
+    .stack-card h3 { margin: 0 0 8px; font-size: 16px; color: #e4e4e7; }
+    .stack-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .section { padding: 84px 0; }
+    .section-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 48px; }
+    h2 { margin: 0 0 14px; font-size: clamp(30px, 5vw, 44px); line-height: 1.06; letter-spacing: -0.03em; }
+    .section-desc { max-width: 640px; color: var(--muted); margin: 0; }
+    .about-copy { color: var(--muted); font-size: 17px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .tag {
+      padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(10,10,12,.8); color: #d4d4d8; font-size: 14px;
+    }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      border: 1px solid var(--border); background: rgba(14,14,18,.86); border-radius: 22px; padding: 22px;
+      min-height: 280px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 22px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .badge {
+      flex-shrink: 0; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: #16161b; color: #d4d4d8; font-size: 12px;
+    }
+    .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+    .muted-box {
+      display: inline-flex; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
+      color: var(--soft); background: rgba(13,13,16,.8); font-size: 14px;
+    }
+    .cta {
+      border-top: 1px solid #18181b; border-bottom: 1px solid #18181b; padding: 54px 0;
+    }
+    .cta-wrap { display: flex; gap: 24px; align-items: center; justify-content: space-between; }
+    .cta h3 { margin: 0 0 8px; font-size: 30px; }
+    .cta p { margin: 0; color: var(--muted); }
+    footer { padding: 26px 0 40px; color: var(--soft); font-size: 14px; text-align: center; }
+    .loading { color: var(--soft); }
+    @media (max-width: 920px) {
+      .hero-grid, .section-grid, .cta-wrap, .cards { grid-template-columns: 1fr; display: grid; }
+      .cta-wrap { gap: 20px; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 56px; }
+      .section { padding: 64px 0; }
+      .panel { padding: 18px; }
+      .card { min-height: auto; }
+      .btn { width: 100%; }
+      .hero-actions { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="topbar">
+          <div class="pill" id="availability-pill">Disponible para oportunidades frontend</div>
+          <button class="pill" id="lang-toggle" type="button">ES / EN</button>
+        </div>
+        <p class="eyebrow">Frontend Developer</p>
+        <h1>Cristian Jose Rios Alvarez</h1>
+        <p class="title" id="title-text">Ingeniero de Sistemas y Telecomunicaciones con desempeño en ingeniería de software enfocado al área de frontend</p>
+        <p class="lead" id="tagline-text">Desarrollo interfaces web modernas, escalables y bien cuidadas para productos web y tiendas Shopify.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects" id="projects-btn">Ver proyectos</a>
+          <a class="btn secondary" href="https://github.com/cristianRiosA" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn secondary" href="mailto:cristian10261@gmail.com">Email</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <div class="stack-card">
+          <h3 id="since-title">Trayectoria desde 2022</h3>
+          <p id="since-copy"></p>
+        </div>
+        <div class="stack-card">
+          <h3 id="focus-title">Enfoque profesional</h3>
+          <p id="focus-copy">Interfaces modernas, componentización, responsive design, consumo de APIs y cuidado del detalle visual.</p>
+        </div>
+        <div class="stack-card">
+          <h3 id="shopify-title">Experiencia en Shopify</h3>
+          <p id="shopify-copy">Desarrollo y personalización de temas con Liquid, secciones, optimización visual y mejoras UX para tiendas online.</p>
+        </div>
+        <div class="stack-card">
+          <h3 id="location-title">Ubicación</h3>
+          <p>Colombia</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container section-grid">
+      <div>
+        <p class="eyebrow" id="about-eyebrow">Sobre mí</p>
+        <h2 id="about-heading">Frontend orientado a producto, experiencia de usuario y ejecución</h2>
+        <p class="section-desc" id="about-description">Perfil bilingüe diseñado para reclutadores, clientes y equipos de producto.</p>
+      </div>
+      <div>
+        <p class="about-copy" id="about-copy"></p>
+        <div class="tags" id="skills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <p class="eyebrow" id="projects-eyebrow">Proyectos</p>
+      <h2 id="projects-heading">Proyectos destacados</h2>
+      <p class="section-desc" id="projects-description">Esta sección mezcla repos públicos de GitHub con casos privados y trabajo freelance.</p>
+      <div class="cards" id="project-cards" style="margin-top:28px;"></div>
+      <p class="loading" id="loading-text">Cargando proyectos...</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container cta-wrap">
+      <div>
+        <h3 id="cta-title">¿Hablamos?</h3>
+        <p id="cta-copy">Disponible para roles frontend, colaboraciones y proyectos web o Shopify.</p>
+      </div>
+      <div class="hero-actions" style="margin-top:0;">
+        <a class="btn" href="mailto:cristian10261@gmail.com">Email</a>
+        <a class="btn secondary" href="https://github.com/cristianRiosA" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Cristian Rios. Construido para cristianRiosA.github.io</div>
+  </footer>
+
+  <script>
+    const startedYear = 2022;
+    const currentYear = new Date().getFullYear();
+    const experienceYears = Math.max(1, currentYear - startedYear);
+
+    const featuredRepos = ["kloutid_onboarding"];
+
+    const manualProjects = [
+      {
+        name: "kloutid_offers",
+        description: {
+          es: "Caso de estudio privado incluido como proyecto destacado de producto/frontend.",
+          en: "Private case study included as a featured product/frontend project."
+        },
+        badge: "Private",
+        actions: []
+      },
+      {
+        name: "New Horizons",
+        description: {
+          es: "Landing page freelance para una empresa dedicada a cursos de idiomas en inglés, francés y español.",
+          en: "Freelance landing page for a language-learning company offering English, French and Spanish courses."
+        },
+        badge: "Freelance",
+        actions: [
+          { label: { es: "Demo", en: "Live demo" }, url: "https://new-horizons-sable.vercel.app/" }
+        ],
+        tags: ["React", "Landing Page", "Frontend"]
+      }
+    ];
+
+    const skills = [
+      "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Angular", "Vue.js",
+      "Redux", "Context API", "Tailwind CSS", "Bootstrap", "Material UI", "Vite", "Webpack",
+      "Jest", "Testing Library", "Cypress", "REST APIs", "Shopify", "Liquid", "Git", "Node.js"
+    ];
+
+    const copy = {
+      es: {
+        htmlLang: "es",
+        availability: "Disponible para oportunidades frontend",
+        title: "Ingeniero de Sistemas y Telecomunicaciones con desempeño en ingeniería de software enfocado al área de frontend",
+        tagline: "Desarrollo interfaces web modernas, escalables y bien cuidadas para productos web y tiendas Shopify.",
+        sinceTitle: "Trayectoria desde 2022",
+        sinceCopy: `${experienceYears}+ años construyendo productos web y frontend.`,
+        focusTitle: "Enfoque profesional",
+        focusCopy: "Interfaces modernas, componentización, responsive design, consumo de APIs y cuidado del detalle visual.",
+        shopifyTitle: "Experiencia en Shopify",
+        shopifyCopy: "Desarrollo y personalización de temas con Liquid, secciones, optimización visual y mejoras UX para tiendas online.",
+        locationTitle: "Ubicación",
+        aboutEyebrow: "Sobre mí",
+        aboutHeading: "Frontend orientado a producto, experiencia de usuario y ejecución",
+        aboutDescription: "Perfil bilingüe diseñado para reclutadores, clientes y equipos de producto.",
+        aboutCopy: "Frontend Developer con experiencia en el desarrollo de interfaces web modernas utilizando HTML, CSS y JavaScript. Trabajo principalmente con React y también cuento con conocimientos en Angular y Vue.js. Utilizo TypeScript para mejorar la escalabilidad y mantenibilidad del código, manejo estado con Redux y Context API, y construyo interfaces con Tailwind CSS, Bootstrap y Material UI, priorizando diseño responsivo y experiencia de usuario. Tengo experiencia consumiendo APIs REST con Fetch API y Axios, usando herramientas como Vite, Webpack, Git y Node.js, aplicando testing con Jest, Testing Library y Cypress. Además, cuento con experiencia en desarrollo y personalización de temas en Shopify con Liquid, creación de secciones, ajustes de diseño y optimización de la experiencia de usuario en tiendas online.",
+        projectsEyebrow: "Proyectos",
+        projectsHeading: "Proyectos destacados",
+        projectsDescription: "Esta sección mezcla repos públicos de GitHub con casos privados y trabajo freelance.",
+        loading: "Cargando proyectos...",
+        repo: "Repo",
+        demo: "Demo",
+        privateProject: "Proyecto privado",
+        viewProjects: "Ver proyectos",
+        ctaTitle: "¿Hablamos?",
+        ctaCopy: "Disponible para roles frontend, colaboraciones y proyectos web o Shopify.",
+        built: "Construido para cristianRiosA.github.io"
+      },
+      en: {
+        htmlLang: "en",
+        availability: "Available for frontend opportunities",
+        title: "Systems and Telecommunications Engineer with a software engineering background focused on frontend development",
+        tagline: "I build modern, scalable and polished web interfaces for digital products and Shopify stores.",
+        sinceTitle: "Experience since 2022",
+        sinceCopy: `${experienceYears}+ years building web products and frontend experiences.`,
+        focusTitle: "Professional focus",
+        focusCopy: "Modern interfaces, component-based architecture, responsive design, API integration and close attention to visual detail.",
+        shopifyTitle: "Shopify experience",
+        shopifyCopy: "Theme development and customization with Liquid, custom sections, visual refinement and UX improvements for online stores.",
+        locationTitle: "Location",
+        aboutEyebrow: "About",
+        aboutHeading: "Frontend focused on product, UX and execution",
+        aboutDescription: "Bilingual profile designed for recruiters, clients and product teams.",
+        aboutCopy: "Frontend Developer experienced in building modern web interfaces using HTML, CSS and JavaScript. I work mainly with React and also have working knowledge of Angular and Vue.js. I use TypeScript to improve scalability and maintainability, manage application state with Redux and Context API, and build interfaces with Tailwind CSS, Bootstrap and Material UI, always prioritizing responsive design and user experience. I also work with REST APIs through Fetch API and Axios, using tools such as Vite, Webpack, Git and Node.js, and I apply testing with Jest, Testing Library and Cypress. In addition, I have experience developing and customizing Shopify themes with Liquid, building sections, refining layouts and optimizing the shopping experience for online stores.",
+        projectsEyebrow: "Projects",
+        projectsHeading: "Featured projects",
+        projectsDescription: "This section combines public GitHub repositories with private case studies and freelance work.",
+        loading: "Loading projects...",
+        repo: "Repo",
+        demo: "Live demo",
+        privateProject: "Private project",
+        viewProjects: "View projects",
+        ctaTitle: "Let’s talk",
+        ctaCopy: "Available for frontend roles, collaborations, and web or Shopify projects.",
+        built: "Built for cristianRiosA.github.io"
+      }
+    };
+
+    let lang = "es";
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    function renderSkills() {
+      const skillsWrap = document.getElementById("skills");
+      skillsWrap.innerHTML = skills.map(skill => `<span class="tag">${skill}</span>`).join("");
+    }
+
+    function renderCopy() {
+      const t = copy[lang];
+      document.documentElement.lang = t.htmlLang;
+      setText("availability-pill", t.availability);
+      setText("title-text", t.title);
+      setText("tagline-text", t.tagline);
+      setText("projects-btn", t.viewProjects);
+      setText("since-title", t.sinceTitle);
+      setText("since-copy", t.sinceCopy);
+      setText("focus-title", t.focusTitle);
+      setText("focus-copy", t.focusCopy);
+      setText("shopify-title", t.shopifyTitle);
+      setText("shopify-copy", t.shopifyCopy);
+      setText("location-title", t.locationTitle);
+      setText("about-eyebrow", t.aboutEyebrow);
+      setText("about-heading", t.aboutHeading);
+      setText("about-description", t.aboutDescription);
+      setText("about-copy", t.aboutCopy);
+      setText("projects-eyebrow", t.projectsEyebrow);
+      setText("projects-heading", t.projectsHeading);
+      setText("projects-description", t.projectsDescription);
+      setText("loading-text", t.loading);
+      setText("cta-title", t.ctaTitle);
+      setText("cta-copy", t.ctaCopy);
+      document.getElementById("year").textContent = currentYear;
+      document.querySelector("footer .container").textContent = `© ${currentYear} Cristian Rios. ${t.built}`;
+      renderProjects(window.publicRepos || []);
+    }
+
+    function cardTemplate({ name, description, badge, actions = [], tags = [] }) {
+      const t = copy[lang];
+      const tagsHtml = tags.length
+        ? `<div class="tags">${tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>`
+        : "";
+
+      const actionsHtml = actions.length
+        ? actions.map(action => `<a class="btn secondary" href="${action.url}" target="_blank" rel="noreferrer">${action.label[lang]}</a>`).join("")
+        : `<div class="muted-box">${t.privateProject}</div>`;
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <h3>${name}</h3>
+              <p>${description}</p>
+            </div>
+            <div class="badge">${badge}</div>
+          </div>
+          ${tagsHtml}
+          <div class="card-actions">${actionsHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderProjects(repos) {
+      const container = document.getElementById("project-cards");
+      const t = copy[lang];
+
+      const publicCards = repos.map(repo => cardTemplate({
+        name: repo.name,
+        description: repo.description || (lang === "es" ? "Proyecto frontend publicado en GitHub." : "Frontend project published on GitHub."),
+        badge: repo.language || "Web",
+        actions: [
+          { label: { es: t.repo, en: t.repo }, url: repo.html_url },
+          ...(repo.homepage ? [{ label: { es: t.demo, en: t.demo }, url: repo.homepage }] : [])
+        ],
+        tags: Array.isArray(repo.topics) ? repo.topics.slice(0, 4) : []
+      }));
+
+      const manualCards = manualProjects.map(project => cardTemplate({
+        name: project.name,
+        description: project.description[lang],
+        badge: project.badge,
+        actions: project.actions,
+        tags: project.tags || []
+      }));
+
+      container.innerHTML = [...publicCards, ...manualCards].join("");
+      document.getElementById("loading-text").style.display = "none";
+    }
+
+    async function fetchRepos() {
+      try {
+        const res = await fetch("https://api.github.com/users/cristianRiosA/repos?per_page=100&sort=updated");
+        const data = await res.json();
+        const repos = Array.isArray(data)
+          ? featuredRepos
+              .map(name => data.find(repo => repo.name === name))
+              .filter(Boolean)
+          : [];
+        window.publicRepos = repos;
+        renderProjects(repos);
+      } catch {
+        window.publicRepos = [];
+        renderProjects([]);
+      }
+    }
+
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      lang = lang === "es" ? "en" : "es";
+      renderCopy();
+    });
+
+    renderSkills();
+    renderCopy();
+    fetchRepos();
+  </script>
+</body>
+</html>
